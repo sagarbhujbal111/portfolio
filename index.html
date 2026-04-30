@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sagar Bhujbal – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #16161f;
+    --card: #1a1a24;
+    --card2: #1f1f2e;
+    --border: #2a2a3a;
+    --text: #e0e0f0;
+    --text2: #8888aa;
+    --text3: #555570;
+    --cyan: #00d4ff;
+    --cyan2: #00aacc;
+    --purple: #a855f7;
+    --green: #22c55e;
+    --yellow: #eab308;
+    --orange: #f97316;
+    --accent: #00d4ff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  /* offset so sections don't hide under the fixed navbar */
+  section[id] { scroll-margin-top: 68px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--cyan); letter-spacing: 2px; }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { color: var(--text2); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-badge { background: rgba(0,212,255,0.12); border: 1px solid var(--cyan); color: var(--cyan); padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 48px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: var(--text2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .hero-tag span { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.2)} }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 96px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .hero h1 .cyan { color: var(--cyan); }
+
+  .hero-subtitle {
+    font-size: 16px;
+    color: var(--text2);
+    margin: 20px 0 16px;
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+  .hero-desc { color: var(--text2); font-size: 14px; max-width: 440px; line-height: 1.7; margin-bottom: 32px; }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--cyan);
+    color: #000;
+    padding: 11px 26px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    transition: opacity .2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { opacity: .85; }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 26px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 13px;
+    text-decoration: none;
+    transition: border-color .2s;
+    background: transparent; cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--cyan); }
+
+  .hero-stats { display: flex; gap: 36px; margin-top: 40px; }
+  .hero-stat .num { font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: var(--text); line-height: 1; }
+  .hero-stat .num span { color: var(--cyan); }
+  .hero-stat .label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 2px; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    background: var(--bg2);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 48px;
+    animation: marquee 28s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .marquee-item {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .marquee-item::before { content: '•'; color: var(--cyan); font-size: 8px; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 80px 48px; }
+  .section-label { font-size: 11px; color: var(--cyan); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 56px); line-height: 1; letter-spacing: 1px; margin-bottom: 48px; color: var(--text); }
+
+  /* ── SKILLS GRID ── */
+  #skills { background: var(--bg); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color .2s, transform .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+  .skill-card.highlighted { border-color: var(--cyan); background: var(--card2); }
+  .skill-card .sk-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+  .skill-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+  .skill-card.highlighted h3 { color: var(--cyan); }
+  .skill-card p { color: var(--text2); font-size: 13px; line-height: 1.6; margin-bottom: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .explore-link { color: var(--cyan); font-size: 12px; font-weight: 600; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── CERTS ── */
+  #certs { background: var(--bg2); }
+  .certs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    transition: border-color .2s;
+  }
+  .cert-card:hover { border-color: rgba(0,212,255,0.3); }
+  .cert-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .cert-body h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .cert-body .cert-org { font-size: 12px; color: var(--cyan); font-weight: 600; margin-bottom: 8px; }
+  .cert-body p { font-size: 12px; color: var(--text2); line-height: 1.55; margin-bottom: 10px; }
+  .verified-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3);
+    color: var(--green); padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg); position: relative; overflow: hidden; }
+  #contact::before {
+    content: '';
+    position: absolute;
+    bottom: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,212,255,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-quote {
+    font-style: italic;
+    font-size: 20px;
+    color: var(--text2);
+    margin-bottom: 48px;
+    border-left: 3px solid var(--cyan);
+    padding-left: 20px;
+  }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .contact-list { display: flex; flex-direction: column; gap: 12px; }
+  .contact-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .contact-item-icon { width: 36px; height: 36px; background: var(--bg3); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .contact-item-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+  .contact-item-value { font-size: 14px; color: var(--text); font-weight: 500; }
+
+  .about-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .about-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+  .about-card p { color: var(--text2); font-size: 13px; line-height: 1.7; margin-bottom: 18px; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .about-tag {
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    color: var(--cyan);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text3);
+  }
+  footer span { color: var(--text2); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .hero { grid-template-columns: 1fr; padding: 100px 20px 48px; }
+    section { padding: 60px 20px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .certs-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; padding: 20px; }
+  }
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SB</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#certs">Certs</a>
+    <a href="#contact">Contact</a>
+    <span class="nav-badge">Available for Internships</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="hero-tag">
+      <span></span>
+      B.Tech Student &nbsp;•&nbsp; Pune, India
+    </div>
+    <h1>Sagar<br><span class="cyan">Bhujbal</span></h1>
+    <div class="hero-subtitle">Data Science · Machine Learning · Problem Solver</div>
+    <p class="hero-desc">
+      Building intelligent, data-driven solutions from raw datasets to production-ready models. Passionate about Python, Statistics, ML pipelines, and uncovering insights with elegant code.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="#certs" class="btn-outline">View Certificates</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">4<span>+</span></div>
+        <div class="label">Certifications</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num" style="color:var(--cyan); font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:1;">Full</div>
+        <div class="label">Stack Data</div>
+      </div>
+    </div>
+  </div>
+  <div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Data Science</span>
+    <span class="marquee-item">Machine Learning</span>
+    <span class="marquee-item">Python</span>
+    <span class="marquee-item">Deep Learning</span>
+    <span class="marquee-item">B.Tech Student</span>
+    <span class="marquee-item">AI Enthusiast</span>
+    <span class="marquee-item">Data Analyst</span>
+    <span class="marquee-item">Problem Solving</span>
+    <span class="marquee-item">Data Science</span>
+    <span class="marquee-item">Machine Learning</span>
+    <span class="marquee-item">Python</span>
+    <span class="marquee-item">Deep Learning</span>
+    <span class="marquee-item">B.Tech Student</span>
+    <span class="marquee-item">AI Enthusiast</span>
+    <span class="marquee-item">Data Analyst</span>
+    <span class="marquee-item">Problem Solving</span>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Do</div>
+  <div class="section-title">Core Skills &<br>Technologies</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <span class="sk-icon">🐍</span>
+      <h3>Python</h3>
+      <p>Writing clean, efficient Python code for data wrangling, automation, backend logic, and scientific computing.</p>
+      <div class="tags">
+        <span class="tag">Python 3</span>
+        <span class="tag">OOP</span>
+        <span class="tag">Scripting</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="sk-icon">🤖</span>
+      <h3>Machine Learning</h3>
+      <p>Building and evaluating supervised & unsupervised ML models — regression, classification, clustering, and more.</p>
+      <div class="tags">
+        <span class="tag">Scikit-Learn</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Models</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="sk-icon">🗄️</span>
+      <h3>SQL</h3>
+      <p>Querying and designing relational databases using SQL — joins, aggregations, indexes, and normalization.</p>
+      <div class="tags">
+        <span class="tag">SQL</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Queries</span>
+        <span class="tag">Schema Design</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="sk-icon">📊</span>
+      <h3>Data Visualization</h3>
+      <p>Transforming raw data into compelling charts, dashboards, and stories using modern visualization libraries.</p>
+      <div class="tags">
+        <span class="tag">Matplotlib</span>
+        <span class="tag">Seaborn</span>
+        <span class="tag">Plotly</span>
+        <span class="tag">EDA</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="sk-icon">💡</span>
+      <h3>Problem Solving</h3>
+      <p>Analytical thinking and algorithmic problem solving — data structures, statistics, logic, and optimization.</p>
+      <div class="tags">
+        <span class="tag">DSA</span>
+        <span class="tag">Statistics</span>
+        <span class="tag">Logic</span>
+        <span class="tag">Algorithms</span>
+      </div>
+    </div>
+    <div class="skill-card highlighted">
+      <span class="sk-icon">🧠</span>
+      <h3>Deep Learning</h3>
+      <p>Neural networks, model training, and AI workflows. Click to explore.</p>
+      <div class="tags">
+        <span class="tag">TensorFlow</span>
+        <span class="tag">Keras</span>
+        <span class="tag">Neural Nets</span>
+        <span class="tag">AI</span>
+      </div>
+      <br>
+      <a href="#contact" class="explore-link">Explore →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="section-label">Credentials</div>
+  <div class="section-title">Certificates &<br>Achievements</div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon" style="background:rgba(0,212,255,0.1);">🤖</div>
+      <div class="cert-body">
+        <h4>Claude 101</h4>
+        <div class="cert-org">Anthropic</div>
+        <p>Foundational certification in using Claude AI — covering prompting techniques, AI interaction principles, and responsible use of large language models.</p>
+        <span class="verified-badge">✓ Verified</span>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background:rgba(168,85,247,0.1);">🌐</div>
+      <div class="cert-body">
+        <h4>AI Fluency Framework</h4>
+        <div class="cert-org">AI Fluency Program</div>
+        <p>Core framework for understanding how AI systems work, how to evaluate them, and how to integrate AI tools effectively into professional workflows.</p>
+        <span class="verified-badge">✓ Verified</span>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background:rgba(234,179,8,0.1);">🎓</div>
+      <div class="cert-body">
+        <h4>AI Fluency for Students</h4>
+        <div class="cert-org">AI Fluency Program</div>
+        <p>Specialized AI fluency training for students — applying AI skills in academic contexts, research, and career-readiness for the AI-driven world.</p>
+        <span class="verified-badge">✓ Verified</span>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background:rgba(34,197,94,0.1);">🌍</div>
+      <div class="cert-body">
+        <h4>AI Fluency for Non-Profit</h4>
+        <div class="cert-org">AI Fluency Program</div>
+        <p>Certification focusing on leveraging AI tools ethically and effectively within non-profit and community-oriented environments for social impact.</p>
+        <span class="verified-badge">✓ Verified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <div class="section-title">Get In Touch</div>
+  <div class="contact-quote">"Open to internships, collaborations &amp; opportunities."</div>
+  <div class="contact-grid">
+    <div class="contact-list">
+      <div class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value">sagarbhujbal2007@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📱</div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-value">+91 9307053886</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">Pune, Maharashtra, India</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-card">
+      <h3>About Me</h3>
+      <p>I'm Sagar Bhujbal, a B.Tech student with a passion for building data-driven solutions that make an impact. I enjoy solving complex problems, crafting clean ML pipelines, and continuously upskilling myself through certifications and hands-on projects. I believe great data tells a story — clear, purposeful, and human-centered.</p>
+      <div class="about-tags">
+        <span class="about-tag">Python</span>
+        <span class="about-tag">ML</span>
+        <span class="about-tag">SQL</span>
+        <span class="about-tag">Deep Learning</span>
+        <span class="about-tag">Problem Solving</span>
+        <span class="about-tag">TensorFlow</span>
+        <span class="about-tag">AI Fluency</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Sagar Bhujbal. All rights reserved.</span>
+  <span style="display:flex;gap:24px;font-size:12px;color:var(--text3);">
+    <span>Data Science</span>
+    <span>Web Dev</span>
+    <span>Pune, India</span>
+  </span>
+  <span>✦ Made with passion</span>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const id = this.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (target) {
+        e.preventDefault();
+        const navHeight = document.querySelector('nav').offsetHeight;
+        const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
